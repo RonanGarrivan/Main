@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Recipe & Nutrition Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <template id="auth-template">
+    <section class="auth-card card">
+      <h1>Smart Recipe & Nutrition Tracker</h1>
+      <p>Sign up or log in to track recipes, macros, and micronutrients.</p>
+      <form id="auth-form" class="stack">
+        <label>Email <input type="email" id="auth-email" required /></label>
+        <label>Password <input type="password" id="auth-password" required minlength="6"/></label>
+        <div class="row">
+          <button type="submit" id="auth-submit">Login</button>
+          <button type="button" id="auth-toggle" class="ghost">Create account</button>
+        </div>
+        <small id="auth-msg"></small>
+      </form>
+    </section>
+  </template>
+
+  <template id="main-template">
+    <header class="topbar">
+      <h1>Smart Recipe & Nutrition Tracker</h1>
+      <div class="row">
+        <button id="theme-toggle" class="ghost">Toggle Dark Mode</button>
+        <button id="logout-btn" class="danger">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card" id="settings-section">
+        <h2>Settings & Targets</h2>
+        <form id="profile-form" class="grid2">
+          <label>Age <input type="number" id="set-age" min="1" required/></label>
+          <label>Weight (kg) <input type="number" id="set-weight" step="0.1" required/></label>
+          <label>Height (cm) <input type="number" id="set-height" step="0.1" required/></label>
+          <label>Meal time logging
+            <select id="set-log-times">
+              <option value="true">Enabled</option>
+              <option value="false">Disabled</option>
+            </select>
+          </label>
+          <button type="button" id="recalc-targets" class="ghost">Recalculate Personalized Targets</button>
+          <button type="submit">Save Settings</button>
+        </form>
+        <h3>Daily Intake Targets (Editable)</h3>
+        <form id="target-form" class="grid3"></form>
+      </section>
+
+      <section class="card" id="recipe-section">
+        <h2>Recipe Management</h2>
+        <form id="recipe-form" class="stack">
+          <input id="recipe-name" placeholder="Recipe name" required />
+          <label>Servings <input id="recipe-servings" type="number" min="1" step="1" value="1" required/></label>
+          <label>Photo URL <input id="recipe-photo" placeholder="https://..."/></label>
+          <div class="row">
+            <input id="ingredient-query" placeholder="Food name from database" list="food-list"/>
+            <datalist id="food-list"></datalist>
+            <input id="ingredient-grams" type="number" min="1" placeholder="grams"/>
+            <button type="button" id="add-ingredient">Add Ingredient</button>
+          </div>
+          <ul id="ingredient-list"></ul>
+          <div class="row">
+            <button type="submit">Save Recipe</button>
+            <button type="button" id="clear-recipe" class="ghost">Clear</button>
+          </div>
+        </form>
+        <h3>Saved Recipes</h3>
+        <div id="recipe-list" class="stack"></div>
+      </section>
+
+      <section class="card" id="ai-section">
+        <h2>AI Food Analyzer</h2>
+        <textarea id="ai-text" rows="3" placeholder="Example: 200g chicken with rice and broccoli"></textarea>
+        <div class="row">
+          <input id="ai-photo" type="file" accept="image/*"/>
+          <button id="analyze-btn">Analyze Meal</button>
+        </div>
+        <div id="ai-result" class="stack"></div>
+      </section>
+
+      <section class="card" id="daily-section">
+        <h2>Daily Tracking Dashboard</h2>
+        <div class="row wrap" id="quick-log-row"></div>
+        <h3>Nutrient Progress</h3>
+        <div id="progress-grid" class="grid3"></div>
+        <h3>Most Eaten Meals</h3>
+        <ul id="most-eaten"></ul>
+        <h3>Daily Logs</h3>
+        <div id="daily-logs" class="stack"></div>
+      </section>
+    </main>
+
+    <dialog id="nutrient-dialog">
+      <article>
+        <h3 id="nd-name"></h3>
+        <p id="nd-role"></p>
+        <p><strong>Best food sources:</strong> <span id="nd-sources"></span></p>
+        <p><strong>Recommended intake:</strong> <span id="nd-intake"></span></p>
+        <p><strong>Units:</strong> <span id="nd-unit"></span></p>
+        <button id="close-dialog">Close</button>
+      </article>
+    </dialog>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
