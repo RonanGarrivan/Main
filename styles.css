@@ -1,0 +1,48 @@
+:root {
+  --bg: #f4f8f7;
+  --fg: #123;
+  --card: #fff;
+  --accent: #1a8f6b;
+  --muted: #567;
+}
+body.dark {
+  --bg: #0f1720;
+  --fg: #e8f0ff;
+  --card: #1c2733;
+  --accent: #3ddca4;
+  --muted: #9cb3c9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  transition: 0.2s;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 1rem; }
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+.layout { display:grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap:1rem; }
+.card { background:var(--card); border-radius:12px; padding:1rem; box-shadow:0 4px 12px #0001; }
+.stack { display:flex; flex-direction:column; gap:0.6rem; }
+.row { display:flex; gap:0.5rem; align-items:center; }
+.wrap { flex-wrap: wrap; }
+.grid2 { display:grid; gap:0.5rem; grid-template-columns:1fr 1fr; }
+.grid3 { display:grid; gap:0.6rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+label { display:flex; flex-direction:column; gap:0.3rem; font-size:0.9rem; color:var(--muted); }
+input, select, textarea, button { padding:0.55rem; border-radius:8px; border:1px solid #cfd9d9; }
+button { background:var(--accent); color:white; border:none; cursor:pointer; }
+button.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+button.danger { background:#d64f4f; }
+ul { margin:0; padding-left:1.2rem; }
+.progress-item { border:1px solid #0002; border-radius:10px; padding:0.5rem; cursor:pointer; }
+.bar { height:10px; background:#0001; border-radius:999px; overflow:hidden; }
+.bar > span { display:block; height:100%; background:linear-gradient(90deg,#4ec9a2,var(--accent)); }
+small { color:var(--muted); }
+.auth-card { max-width: 440px; margin: 5rem auto; }
+dialog { border:none; border-radius:12px; max-width:520px; width:90%; }
+img.recipe-thumb { width:80px; height:80px; object-fit:cover; border-radius:8px; }
+.recipe-row { display:flex; gap:0.6rem; align-items:center; justify-content:space-between; border:1px solid #0002; border-radius:8px; padding:0.5rem; }
+@media (max-width: 720px) {
+  .grid2 { grid-template-columns: 1fr; }
+}
